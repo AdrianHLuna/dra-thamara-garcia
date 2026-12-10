@@ -1,0 +1,283 @@
+import Link from "next/link";
+import { doctor, diseases, services, symptoms } from "@/data";
+import { generateHomeSchemas } from "@/lib/schemas";
+import StructuredData from "@/components/StructuredData";
+import CardImageHeader from "@/components/CardImageHeader";
+import CrescentMotif from "@/components/CrescentMotif";
+import LifeStageTimeline from "@/components/LifeStageTimeline";
+import SymptomConstellation from "@/components/SymptomConstellation";
+import { Banknote, CreditCard, MessageCircle, Phone } from "lucide-react";
+
+const paymentIcons: Record<string, typeof Banknote> = {
+  Efectivo: Banknote,
+  Transferencia: CreditCard,
+};
+
+const diseaseById = new Map(diseases.map((d) => [d.id, d]));
+const stageGroups = [
+  {
+    stage: "Adolescencia y anticoncepción",
+    note: "Orientación anticonceptiva y primeros padecimientos ginecológicos frecuentes en esta etapa.",
+    diseases: ["d-trastorno-menstrual", "d-sop", "d-vph-verrugas"],
+  },
+  {
+    stage: "Vida reproductiva",
+    note: "Control ginecológico general: infecciones, miomas, quistes y endometriosis.",
+    diseases: ["d-cervicovaginitis", "d-miomatosis-uterina", "d-quiste-ovario", "d-endometriosis", "d-incontinencia-urinaria"],
+  },
+  {
+    stage: "Embarazo",
+    note: "Seguimiento obstétrico y condiciones que requieren vigilancia estrecha durante la gestación.",
+    diseases: ["d-embarazo-alto-riesgo", "d-diabetes-gestacional", "d-amenaza-parto-pretermino"],
+  },
+  {
+    stage: "Climaterio",
+    note: "Acompañamiento en la transición hormonal hacia la menopausia.",
+    diseases: ["d-climaterio"],
+  },
+].map((g) => ({ ...g, diseases: g.diseases.map((id) => diseaseById.get(id)!).filter(Boolean) }));
+
+const serviceGroups = [
+  { title: "Detección y Prevención", ids: ["sv-check-up-ginecologico", "sv-toma-papanicolaou", "sv-colposcopia", "sv-biopsia-cervix"] },
+  { title: "Planificación Familiar", ids: ["sv-asesoria-planificacion-familiar", "sv-colocacion-diu", "sv-retiro-diu", "sv-implante-subdermico"] },
+  { title: "Embarazo y Parto", ids: ["sv-control-prenatal", "sv-ultrasonido-obstetrico", "sv-atencion-del-parto", "sv-cesarea", "sv-paquete-atencion-obstetrica"] },
+];
+const serviceById = new Map(services.map((s) => [s.id, s]));
+const featuredService = serviceById.get("sv-ultrasonido-ginecologico")!;
+
+export default function Home() {
+  const whatsappLink = `https://wa.me/${doctor.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+    `Hola, ${doctor.title} ${doctor.name}. Me gustaría agendar una consulta.`
+  )}`;
+
+  return (
+    <>
+      <StructuredData data={generateHomeSchemas()} />
+
+      <section className="relative flex min-h-[calc(100dvh-var(--header-h,112px))] flex-col overflow-hidden bg-ink text-ink-foreground">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-16 top-1/2 w-[clamp(280px,42vw,520px)] -translate-y-1/2 opacity-90 sm:-right-10">
+          <CrescentMotif tone="light" />
+        </div>
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-1 flex-col justify-center px-4 py-20">
+          <p className="font-heading max-w-lg text-lg italic text-primary">{doctor.specialistTitle}</p>
+          <h1 className="font-heading mt-3 max-w-xl text-4xl font-semibold leading-[1.08] sm:text-5xl">
+            {doctor.title} {doctor.name}
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-ink-foreground/80">
+            Acompaño a mis pacientes en cada etapa de su salud ginecológica y obstétrica, en {doctor.city}, {doctor.state}, con más de 30 años de experiencia clínica.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              Agendar por WhatsApp
+            </a>
+            <a
+              href={`tel:${doctor.phone}`}
+              className="flex items-center gap-2 rounded-full border border-ink-foreground/30 px-7 py-4 font-semibold text-ink-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <Phone className="h-5 w-5" aria-hidden="true" />
+              Llamar al consultorio
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {doctor.stats && doctor.stats.length > 0 && (
+        <section className="border-y border-border bg-surface px-4 py-10">
+          <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 text-center sm:grid-cols-3">
+            {doctor.stats.map((stat, i) => (
+              <div key={i}>
+                <p className="font-heading text-3xl font-semibold text-primary">{stat.value}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="about-heading" className="px-4 py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="about-heading" className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+            Sobre {doctor.title} {doctor.name}
+          </h2>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground">{doctor.bio}</p>
+          <p className="font-heading mt-6 border-l-2 border-primary pl-5 text-lg italic text-foreground/80">{doctor.philosophy}</p>
+
+          {doctor.certifications.length > 0 && (
+            <div className="mt-10 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
+              {doctor.certifications.map((cert, i) => (
+                <div key={i} className="rounded-2xl border border-border bg-surface p-5">
+                  <p className="text-sm font-semibold text-foreground">{cert.name}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{cert.institution}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="diseases-heading" className="bg-surface px-4 py-20">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="diseases-heading" className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+              Enfermedades que Atendemos
+            </h2>
+            <Link href="/enfermedades" className="shrink-0 text-sm font-semibold text-primary hover:underline">
+              Ver todas
+            </Link>
+          </div>
+          <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+            La salud ginecológica cambia en cada etapa de la vida — así está organizada esta consulta.
+          </p>
+          <div className="mt-10">
+            <LifeStageTimeline groups={stageGroups} />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="services-heading" className="px-4 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="services-heading" className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+              Servicios y Estudios
+            </h2>
+            <Link href="/servicios" className="shrink-0 text-sm font-semibold text-primary hover:underline">
+              Ver todos
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1.4fr]">
+            <Link
+              href={`/servicios/${featuredService.slug}`}
+              className="group block overflow-hidden rounded-[2rem] border border-primary/30 bg-ink text-ink-foreground"
+            >
+              <CardImageHeader src={featuredService.image} alt={featuredService.name} aspect="16/10" />
+              <div className="p-7">
+                <p className="text-xs font-semibold text-primary">Certificación propia de la doctora</p>
+                <h3 className="font-heading mt-2 text-xl font-semibold">{featuredService.name}</h3>
+                <p className="mt-2 text-sm text-ink-foreground/75">{featuredService.description}</p>
+              </div>
+            </Link>
+            <div className="space-y-7">
+              {serviceGroups.map((group) => (
+                <div key={group.title}>
+                  <h3 className="font-heading text-sm font-semibold text-foreground/80">{group.title}</h3>
+                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {group.ids.map((id) => {
+                      const s = serviceById.get(id);
+                      if (!s) return null;
+                      return (
+                        <li key={id}>
+                          <Link
+                            href={`/servicios/${s.slug}`}
+                            className="flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
+                          >
+                            {s.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="symptoms-heading" className="bg-ink px-4 py-20 text-ink-foreground">
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 id="symptoms-heading" className="font-heading text-2xl font-semibold sm:text-3xl">
+            Síntomas que Evaluamos
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink-foreground/70">
+            Si notas alguno de estos cambios, una valoración a tiempo hace la diferencia.
+          </p>
+          <div className="mt-10">
+            <SymptomConstellation symptoms={symptoms} />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="price-heading" className="px-4 py-20">
+        <div className="mx-auto max-w-4xl">
+          <h2 id="price-heading" className="font-heading text-center text-2xl font-semibold text-foreground sm:text-3xl">
+            Costo de Consulta
+          </h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <div className="rounded-[2rem] border border-border bg-surface p-8 text-center">
+              <p className="text-xs font-semibold text-muted-foreground">Primera vez</p>
+              <p className="font-heading mt-2 text-4xl font-semibold text-primary">${doctor.consultationPrice.toLocaleString("es-MX")} MXN</p>
+            </div>
+            <div className="rounded-[2rem] border border-border bg-surface p-8 text-center">
+              <p className="text-xs font-semibold text-muted-foreground">Consulta de seguimiento</p>
+              <p className="font-heading mt-2 text-4xl font-semibold text-primary">$800 MXN</p>
+            </div>
+          </div>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {doctor.paymentMethods.map((method) => {
+              const Icon = paymentIcons[method] ?? Banknote;
+              return (
+                <span key={method} className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground">
+                  <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                  {method}
+                </span>
+              );
+            })}
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">
+            Paquetes con precio propio:{" "}
+            <Link href="/servicios/check-up-ginecologico" className="font-semibold text-primary hover:underline">
+              Check Up Ginecológico $2,300 MXN
+            </Link>
+            ,{" "}
+            <Link href="/servicios/toma-de-papanicolaou" className="font-semibold text-primary hover:underline">
+              Toma de Papanicolaou $1,700 MXN
+            </Link>{" "}
+            y{" "}
+            <Link href="/servicios/paquete-de-honorarios-de-atencion-obstetrica" className="font-semibold text-primary hover:underline">
+              Paquete de Atención Obstétrica $18,000 MXN
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-surface px-4 py-24 text-center">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-1/2 w-72 -translate-y-1/2 opacity-[0.12]">
+          <CrescentMotif tone="dark" />
+        </div>
+        <div className="relative mx-auto max-w-2xl">
+          <h2 id="cta-heading" className="font-heading text-2xl font-semibold text-foreground sm:text-3xl">
+            Agenda tu consulta
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            {doctor.title} {doctor.name} te acompaña en ginecología y obstetricia en {doctor.city}, {doctor.state}.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              Agendar por WhatsApp
+            </a>
+            <a
+              href={`tel:${doctor.phone}`}
+              className="inline-flex items-center gap-2 rounded-full border border-primary/30 px-8 py-4 font-semibold text-primary"
+            >
+              <Phone className="h-5 w-5" aria-hidden="true" />
+              Llamar al consultorio
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

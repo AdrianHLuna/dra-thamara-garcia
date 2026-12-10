@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+/*
+ * Paleta real derivada matemáticamente (OKLCH) del único color del
+ * logotipo real de la Dra. Thamara García (rosa-mauve #c46e89, extraído
+ * por análisis de píxeles del archivo real, no a ojo) — el usuario pidió
+ * explícitamente construir TODA la paleta a partir de este hue (H=0.7°),
+ * sin inventar un segundo color de marca de un hue distinto. Variantes
+ * generadas ajustando solo L/C del mismo H: primario real, vino profundo
+ * para fondos oscuros, neutros cálidos para fondo/texto.
+ */
+:root {
+  --header-h: 112px; /* fallback antes de que HeaderHeightVar mida el real */
+  --primary: oklch(0.642 0.113 0.7); /* #c46e89 rosa-mauve real del logo */
+  --primary-foreground: oklch(0.985 0.006 0.7); /* #fef8fa */
+  --secondary: oklch(0.462 0.101 0.7); /* #853e55 vino profundo, misma familia */
+  --secondary-foreground: oklch(0.985 0.006 0.7);
+  --accent: oklch(0.462 0.101 0.7);
+  --accent-foreground: oklch(0.985 0.006 0.7);
+  --ink: oklch(0.22 0.096 0.7); /* #3a0018 vino casi negro — fondos oscuros */
+  --ink-foreground: oklch(0.975 0.008 0.7); /* #fcf5f6 */
+  --background: oklch(0.97 0.012 0.7); /* #fdf2f5 crema cálido */
+  --surface: oklch(0.955 0.016 0.7); /* #faecef alterna con background */
+  --foreground: oklch(0.2 0.03 0.7); /* #211015 */
+  --muted: oklch(0.955 0.016 0.7);
+  --muted-foreground: oklch(0.55 0.03 0.7); /* #816b70 */
+  --border: oklch(0.89 0.02 0.7); /* #e7d6da */
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-heading: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+}
+
+/* "Luna creciente" — motivo propio tomado del logotipo (silueta de perfil
+   dentro de una media luna + destellos), reutilizado como mecánica de
+   animación real en vez de un simple fade-in. */
+@keyframes crescent-draw {
+  from { stroke-dashoffset: var(--crescent-length, 900); opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes sparkle-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
