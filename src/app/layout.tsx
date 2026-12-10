@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description: doctor.bio,
     locale: "es_MX",
     type: "website",
+    images: [{ url: doctor.photo, width: 1207, height: 1600, alt: `${doctor.title} ${doctor.name}, ${doctor.specialistTitle}` }],
   },
 };
 

@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { doctor } from "@/data";
-import Logo from "./Logo";
 import EntityThumb from "./EntityThumb";
 
 interface RelatedItem {
@@ -28,7 +28,15 @@ export default function DetailSidebar({ related = [] }: DetailSidebarProps) {
   return (
     <aside className="space-y-5 lg:sticky lg:top-28">
       <div className="rounded-[1.75rem] border border-primary/25 bg-surface p-6 text-center shadow-sm">
-        <Logo size={40} className="mx-auto" />
+        <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full ring-2 ring-primary/30 shadow-sm">
+          <Image
+            src={doctor.photo}
+            alt={`${doctor.title} ${doctor.name}`}
+            fill
+            sizes="80px"
+            className="object-cover object-top"
+          />
+        </div>
         <p className="mt-3 font-heading text-lg font-semibold text-foreground">
           {doctor.title} {doctor.name}
         </p>

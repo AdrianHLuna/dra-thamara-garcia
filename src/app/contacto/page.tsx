@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { doctor } from "@/data";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -74,31 +75,48 @@ export default function ContactoPage() {
           </div>
         </div>
 
-        <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-ink px-6 py-10 text-center text-ink-foreground sm:px-10">
-          <p className="font-heading text-xl font-semibold sm:text-2xl">
-            ¿Lista para agendar tu consulta?
-          </p>
-          <p className="relative mx-auto mt-2 max-w-xl text-sm text-ink-foreground/80">
-            Escríbenos por WhatsApp o llama directamente al consultorio — {doctor.title} {doctor.name} te confirma
-            el horario disponible.
-          </p>
-          <div className="relative mt-6 flex flex-wrap justify-center gap-3">
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition-transform hover:scale-105"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              Agendar por WhatsApp
-            </a>
-            <a
-              href={`tel:${doctor.phone}`}
-              className="flex items-center gap-2 rounded-full border border-ink-foreground/30 px-7 py-3.5 font-semibold text-ink-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              Llamar al consultorio
-            </a>
+        <div className="relative mt-10 overflow-hidden rounded-[2rem] bg-ink px-6 py-8 text-ink-foreground sm:px-10 sm:py-10">
+          <div className="relative grid items-center gap-8 md:grid-cols-[240px_1fr] lg:grid-cols-[260px_1fr]">
+            <div className="relative mx-auto aspect-[2/3] w-full max-w-[240px] overflow-hidden rounded-2xl border border-ink-foreground/15 bg-ink shadow-lg md:mx-0 md:max-w-none">
+              <Image
+                src="/doctor3.jpeg"
+                alt={`${doctor.title} ${doctor.name} en atención hospitalaria en el Hospital San Juan Pablo II`}
+                fill
+                sizes="(max-width: 768px) 240px, 260px"
+                className="object-cover object-center"
+              />
+            </div>
+
+            <div className="text-center md:text-left">
+              <p className="font-heading text-sm italic text-primary">
+                Hospital San Juan Pablo II · Consultorio 11
+              </p>
+              <p className="mt-2 font-heading text-2xl font-semibold sm:text-3xl">
+                ¿Lista para agendar tu consulta?
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-foreground/80">
+                Escríbenos por WhatsApp o llama directamente al consultorio — {doctor.title} {doctor.name} te confirma
+                el horario disponible.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground transition-transform hover:scale-105"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Agendar por WhatsApp
+                </a>
+                <a
+                  href={`tel:${doctor.phone}`}
+                  className="flex items-center gap-2 rounded-full border border-ink-foreground/30 px-7 py-3.5 font-semibold text-ink-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Llamar al consultorio
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
