@@ -78,7 +78,7 @@ export const DoctorProfileSchema = z.object({
   // Línea directa de urgencias, distinta del teléfono de citas — las señales
   // de alarma (§3.8 del manual) deben dirigir aquí, nunca a WhatsApp.
   emergencyPhone: z.string().regex(E164, "Formato E.164 sin espacios").optional(),
-  email: z.string().email(),
+  email: z.string().email().optional(),
   address: z.string(),
   city: z.string(),
   state: z.string(),

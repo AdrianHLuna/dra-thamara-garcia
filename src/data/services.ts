@@ -19,7 +19,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: [],
     lastReviewed: "2026-12-01",
-    image: "/images/services/check-up-ginecologico.jpg",
+    image: "/images/services/check-up-ginecologico.jpeg",
     seo: { title: "Check Up Ginecológico", description: "Check up ginecológico integral con la Dra. Thamara García en Tampico.", keywords: ["check up ginecológico", "revisión ginecológica", "ginecóloga Tampico"] },
   },
   {
@@ -41,7 +41,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: ["d-vph-verrugas"],
     lastReviewed: "2026-12-01",
-    image: "/images/services/toma-de-papanicolaou.jpg",
+    image: "/images/services/toma-de-papanicolaou.jpeg",
     seo: { title: "Toma de Papanicolaou", description: "Toma de Papanicolaou con la Dra. Thamara García en Tampico.", keywords: ["papanicolaou", "detección cáncer cervicouterino", "ginecóloga Tampico"] },
   },
   {
@@ -62,7 +62,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: [],
     lastReviewed: "2026-12-01",
-    image: "/images/services/paquete-de-honorarios-de-atencion-obstetrica.jpg",
+    image: "/images/services/paquete-de-honorarios-de-atencion-obstetrica.jpeg",
     seo: { title: "Paquete de Honorarios de Atención Obstétrica", description: "Paquete de atención obstétrica con la Dra. Thamara García en Tampico.", keywords: ["atención obstétrica", "paquete de parto", "ginecóloga Tampico"] },
   },
   {
@@ -82,7 +82,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: [],
     lastReviewed: "2026-12-01",
-    image: "/images/services/asesoria-en-planificacion-familiar.jpg",
+    image: "/images/services/asesoria-en-planificacion-familiar.jpeg",
     seo: { title: "Asesoría en Planificación Familiar", description: "Asesoría anticonceptiva con la Dra. Thamara García en Tampico.", keywords: ["planificación familiar", "anticoncepción", "ginecóloga Tampico"] },
   },
   {
@@ -102,7 +102,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: ["d-embarazo-alto-riesgo", "d-diabetes-gestacional", "d-amenaza-parto-pretermino"],
     lastReviewed: "2026-12-01",
-    image: "/images/services/control-prenatal.jpg",
+    image: "/images/services/control-prenatal.jpeg",
     seo: { title: "Control Prenatal", description: "Control prenatal con la Dra. Thamara García en Tampico.", keywords: ["control prenatal", "embarazo", "ginecóloga Tampico"] },
   },
   {
@@ -123,7 +123,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: [],
     lastReviewed: "2026-12-01",
-    image: "/images/services/colocacion-de-diu.jpg",
+    image: "/images/services/colocacion-de-diu.jpeg",
     seo: { title: "Colocación de DIU", description: "Colocación de DIU con la Dra. Thamara García en Tampico.", keywords: ["colocación de DIU", "dispositivo intrauterino", "ginecóloga Tampico"] },
   },
   {
@@ -144,7 +144,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: [],
     lastReviewed: "2026-12-01",
-    image: "/images/services/retiro-de-diu.jpg",
+    image: "/images/services/retiro-de-diu.jpeg",
     seo: { title: "Retiro de DIU", description: "Retiro de DIU con la Dra. Thamara García en Tampico.", keywords: ["retiro de DIU", "dispositivo intrauterino", "ginecóloga Tampico"] },
   },
   {
@@ -166,7 +166,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: [],
     lastReviewed: "2026-12-01",
-    image: "/images/services/colocacion-de-implante-subdermico-anticonceptivo.jpg",
+    image: "/images/services/colocacion-de-implante-subdermico-anticonceptivo.jpeg",
     seo: { title: "Implante Subdérmico Anticonceptivo", description: "Colocación de implante subdérmico con la Dra. Thamara García en Tampico.", keywords: ["implante subdérmico", "anticonceptivo", "ginecóloga Tampico"] },
   },
   {
@@ -187,7 +187,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: ["d-vph-verrugas"],
     lastReviewed: "2026-12-01",
-    image: "/images/services/colposcopia.jpg",
+    image: "/images/services/colposcopia.jpeg",
     seo: { title: "Colposcopia", description: "Colposcopia con la Dra. Thamara García en Tampico.", keywords: ["colposcopia", "VPH", "ginecóloga Tampico"] },
   },
   {
@@ -208,7 +208,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: ["d-vph-verrugas"],
     lastReviewed: "2026-12-01",
-    image: "/images/services/biopsia-de-cervix.jpg",
+    image: "/images/services/biopsia-de-cervix.jpeg",
     seo: { title: "Biopsia de Cérvix", description: "Biopsia de cérvix con la Dra. Thamara García en Tampico.", keywords: ["biopsia de cérvix", "estudio cervical", "ginecóloga Tampico"] },
   },
   {
@@ -229,7 +229,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: ["d-miomatosis-uterina", "d-quiste-ovario"],
     lastReviewed: "2026-12-01",
-    image: "/images/services/ultrasonido-ginecologico.jpg",
+    image: "/images/services/ultrasonido-ginecologico.jpeg",
     seo: { title: "Ultrasonido Ginecológico", description: "Ultrasonido ginecológico certificado con la Dra. Thamara García en Tampico.", keywords: ["ultrasonido ginecológico", "ultrasonido pélvico", "ginecóloga Tampico"] },
   },
   {
@@ -250,7 +250,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: ["d-embarazo-alto-riesgo"],
     lastReviewed: "2026-12-01",
-    image: "/images/services/ultrasonido-obstetrico.jpg",
+    image: "/images/services/ultrasonido-obstetrico.jpeg",
     seo: { title: "Ultrasonido Obstétrico", description: "Ultrasonido obstétrico con la Dra. Thamara García en Tampico.", keywords: ["ultrasonido obstétrico", "embarazo", "ginecóloga Tampico"] },
   },
   {
@@ -270,7 +270,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: [],
     lastReviewed: "2026-12-01",
-    image: "/images/services/atencion-del-parto.jpg",
+    image: "/images/services/atencion-del-parto.jpeg",
     seo: { title: "Atención del Parto", description: "Atención del parto con la Dra. Thamara García en Tampico.", keywords: ["atención del parto", "parto", "ginecóloga Tampico"] },
   },
   {
@@ -293,7 +293,7 @@ export const services: MedicalService[] = [
     ],
     relatedConditions: ["d-embarazo-alto-riesgo"],
     lastReviewed: "2026-12-01",
-    image: "/images/services/cesarea.jpg",
+    image: "/images/services/cesarea.jpeg",
     seo: { title: "Cesárea", description: "Cesárea con la Dra. Thamara García en Tampico.", keywords: ["cesárea", "parto por cesárea", "ginecóloga Tampico"] },
   },
 ];

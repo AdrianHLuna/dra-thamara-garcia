@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { Route } from "next";
 import { notFound } from "next/navigation";
 import { doctor, diseases, services, symptoms } from "@/data";
 import { generateDiseaseSchemas } from "@/lib/schemas";
@@ -7,6 +7,10 @@ import StructuredData from "@/components/StructuredData";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FloatingButtons from "@/components/FloatingButtons";
 import CardImageHeader from "@/components/CardImageHeader";
+import DetailSidebar from "@/components/DetailSidebar";
+import IconCardList from "@/components/IconCardList";
+import FaqAccordion from "@/components/FaqAccordion";
+import EntityCta from "@/components/EntityCta";
 
 export const dynamicParams = false;
 
@@ -41,6 +45,10 @@ export default async function DiseasePage(props: PageProps<"/enfermedades/[slug]
 
   const relatedServices = services.filter((s) => disease.relatedServices?.includes(s.id));
   const relatedSymptoms = symptoms.filter((s) => disease.relatedSymptoms?.includes(s.id));
+  const related = [
+    ...relatedServices.map((s) => ({ name: s.name, href: `/servicios/${s.slug}` as Route, image: s.image })),
+    ...relatedSymptoms.map((s) => ({ name: s.name, href: `/sintomas/${s.slug}` as Route, image: s.image })),
+  ];
 
   return (
     <>
@@ -53,124 +61,98 @@ export default async function DiseasePage(props: PageProps<"/enfermedades/[slug]
         ]}
       />
 
-      <article className="mx-auto max-w-3xl px-4 pb-16">
-        <header className="mb-6">
-          <div className="mb-6 overflow-hidden rounded-2xl">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 lg:grid-cols-[1fr_320px]">
+        <article>
+          <header className="mb-6">
             <CardImageHeader src={disease.image} alt={disease.name} aspect="16/10" />
-          </div>
-          <h1 className="text-3xl font-bold">{disease.name}</h1>
-          <div className="mt-3">
-          </div>
-        </header>
+            <h1 className="font-heading mt-6 text-3xl font-bold text-foreground">{disease.name}</h1>
+          </header>
 
-        <section>
-          <h2 className="text-xl font-semibold">¿Qué es {disease.name.toLowerCase()}?</h2>
-          <p className="mt-2 text-muted-foreground">{disease.description}</p>
-        </section>
-
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Síntomas</h2>
-          <ul className="mt-2 list-inside list-disc text-muted-foreground">
-            {disease.symptoms.map((s, i) => (
-              <li key={i}>{s}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Causas</h2>
-          <ul className="mt-2 list-inside list-disc text-muted-foreground">
-            {disease.causes.map((c, i) => (
-              <li key={i}>{c}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Factores de Riesgo</h2>
-          <ul className="mt-2 list-inside list-disc text-muted-foreground">
-            {disease.riskFactors.map((r, i) => (
-              <li key={i}>{r}</li>
-            ))}
-          </ul>
-        </section>
-
-        {disease.mexicoStats && (
-          <section className="mt-8 rounded-2xl bg-muted/40 p-5">
-            <h2 className="text-xl font-semibold">Estadísticas en México</h2>
-            <p className="mt-2 text-muted-foreground">{disease.mexicoStats}</p>
+          <section>
+            <h2 className="font-heading text-xl font-semibold text-foreground">
+              ¿Qué es {disease.name.toLowerCase()}?
+            </h2>
+            <p className="mt-3 text-muted-foreground">{disease.description}</p>
           </section>
-        )}
 
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Complicaciones</h2>
-          <ul className="mt-2 list-inside list-disc text-muted-foreground">
-            {disease.complications.map((c, i) => (
-              <li key={i}>{c}</li>
-            ))}
-          </ul>
-        </section>
+          <section className="mt-10">
+            <h2 className="font-heading text-xl font-semibold text-foreground">Síntomas</h2>
+            <div className="mt-4">
+              <IconCardList items={disease.symptoms} />
+            </div>
+          </section>
 
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Tratamientos</h2>
-          <ul className="mt-2 list-inside list-disc text-muted-foreground">
-            {disease.treatments.map((t, i) => (
-              <li key={i}>{t}</li>
-            ))}
-          </ul>
-        </section>
+          <section className="mt-10 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h2 className="font-heading text-xl font-semibold text-foreground">Causas</h2>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                {disease.causes.map((c, i) => (
+                  <li key={i} className="rounded-xl border-l-2 border-primary/40 bg-surface py-2 pl-3">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="font-heading text-xl font-semibold text-foreground">Factores de Riesgo</h2>
+              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                {disease.riskFactors.map((r, i) => (
+                  <li key={i} className="rounded-xl border-l-2 border-secondary/50 bg-surface py-2 pl-3">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
 
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Preguntas Frecuentes</h2>
-          <div className="mt-4 space-y-4">
-            {disease.faqs.map((faq, i) => (
-              <div key={i}>
-                <h3 className="font-medium">{faq.question}</h3>
-                <p className="mt-1 text-muted-foreground">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+          {disease.mexicoStats && (
+            <section className="mt-10 rounded-2xl border border-primary/15 bg-surface p-6">
+              <h2 className="font-heading text-lg font-semibold text-foreground">Estadísticas en México</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{disease.mexicoStats}</p>
+            </section>
+          )}
 
-        {(relatedServices.length > 0 || relatedSymptoms.length > 0) && (
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold">Relacionados</h2>
-            <ul className="mt-2 space-y-1">
-              {relatedServices.map((s) => (
-                <li key={s.id}>
-                  <Link href={`/servicios/${s.slug}`} className="text-primary underline">
-                    {s.name}
-                  </Link>
-                </li>
-              ))}
-              {relatedSymptoms.map((s) => (
-                <li key={s.id}>
-                  <Link href={`/sintomas/${s.slug}`} className="text-primary underline">
-                    {s.name}
-                  </Link>
+          <section className="mt-10">
+            <h2 className="font-heading text-xl font-semibold text-foreground">Complicaciones si no se trata</h2>
+            <div className="mt-4">
+              <IconCardList items={disease.complications} tone="alarm" />
+            </div>
+          </section>
+
+          <section className="mt-10">
+            <h2 className="font-heading text-xl font-semibold text-foreground">Tratamientos</h2>
+            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+              {disease.treatments.map((t, i) => (
+                <li key={i} className="rounded-xl border-l-2 border-primary/40 bg-surface py-2 pl-3">
+                  {t}
                 </li>
               ))}
             </ul>
           </section>
-        )}
 
-        {disease.sources && disease.sources.length > 0 && (
-          <section className="mt-8 text-sm text-muted-foreground">
-            <h2 className="font-semibold text-foreground">Fuentes</h2>
-            <ul className="mt-1 list-inside list-disc">
-              {disease.sources.map((src, i) => (
-                <li key={i}>{src}</li>
-              ))}
-            </ul>
+          <section className="mt-10">
+            <h2 className="font-heading text-xl font-semibold text-foreground">Preguntas Frecuentes</h2>
+            <div className="mt-4">
+              <FaqAccordion faqs={disease.faqs} />
+            </div>
           </section>
-        )}
 
-        <section className="mt-10 rounded-2xl bg-primary/10 p-6 text-center">
-          <p className="font-medium">
-            {doctor.title} {doctor.name} atiende {disease.name.toLowerCase()}.
-          </p>
-        </section>
-      </article>
+          {disease.sources && disease.sources.length > 0 && (
+            <section className="mt-10 text-sm text-muted-foreground">
+              <h2 className="font-semibold text-foreground">Fuentes</h2>
+              <ul className="mt-1 list-inside list-disc">
+                {disease.sources.map((src, i) => (
+                  <li key={i}>{src}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <EntityCta message={`${doctor.title} ${doctor.name} atiende ${disease.name.toLowerCase()} en consulta.`} />
+        </article>
+
+        <DetailSidebar related={related} />
+      </div>
 
       <FloatingButtons context={disease.name.toLowerCase()} />
     </>

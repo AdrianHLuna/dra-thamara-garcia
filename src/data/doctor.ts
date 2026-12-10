@@ -17,7 +17,7 @@ export const doctor: DoctorProfile = {
   // Segundo número real de WhatsApp (+528332816306, el mismo que llamadas) —
   // el schema solo tiene un campo whatsapp; el segundo número real se
   // muestra explícitamente en Contacto/Footer en vez de descartarlo.
-  email: "contacto@dra-thamara-garcia.com",
+  // Correo: vacío en el intake real, nunca fabricado (campo opcional en el schema).
   address:
     "Hospital San Juan Pablo II, Calle F #904, Consultorio 11, Col. Enrique Cárdenas, entre Calle Cero y Calle Uno",
   city: "Tampico",

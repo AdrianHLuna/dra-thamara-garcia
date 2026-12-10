@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { Route } from "next";
 import { notFound } from "next/navigation";
 import { doctor, diseases, symptoms } from "@/data";
 import { generateSymptomSchemas } from "@/lib/schemas";
@@ -8,6 +8,10 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import AlarmSignsSection from "@/components/AlarmSignsSection";
 import FloatingButtons from "@/components/FloatingButtons";
 import CardImageHeader from "@/components/CardImageHeader";
+import DetailSidebar from "@/components/DetailSidebar";
+import IconCardList from "@/components/IconCardList";
+import FaqAccordion from "@/components/FaqAccordion";
+import EntityCta from "@/components/EntityCta";
 
 export const dynamicParams = false;
 
@@ -41,6 +45,11 @@ export default async function SymptomPage(props: PageProps<"/sintomas/[slug]">) 
   if (!symptom) notFound();
 
   const relatedConditions = diseases.filter((d) => symptom.relatedConditions.includes(d.id));
+  const related = relatedConditions.map((d) => ({
+    name: d.name,
+    href: `/enfermedades/${d.slug}` as Route,
+    image: d.image,
+  }));
 
   return (
     <>
@@ -53,73 +62,53 @@ export default async function SymptomPage(props: PageProps<"/sintomas/[slug]">) 
         ]}
       />
 
-      <article className="mx-auto max-w-3xl px-4 pb-16">
-        <header className="mb-6">
-          <div className="mb-6 overflow-hidden rounded-2xl">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 lg:grid-cols-[1fr_320px]">
+        <article>
+          <header className="mb-6">
             <CardImageHeader src={symptom.image} alt={symptom.name} aspect="16/10" />
-          </div>
-          <h1 className="text-3xl font-bold">{symptom.name}</h1>
-          <div className="mt-3">
-          </div>
-        </header>
+            <h1 className="font-heading mt-6 text-3xl font-bold text-foreground">{symptom.name}</h1>
+          </header>
 
-        <section>
-          <h2 className="text-xl font-semibold">¿Qué es {symptom.name.toLowerCase()}?</h2>
-          <p className="mt-2 text-muted-foreground">{symptom.description}</p>
-        </section>
+          <section>
+            <h2 className="font-heading text-xl font-semibold text-foreground">
+              ¿Qué es {symptom.name.toLowerCase()}?
+            </h2>
+            <p className="mt-3 text-muted-foreground">{symptom.description}</p>
+          </section>
 
-        <AlarmSignsSection signs={symptom.alarmSigns} />
+          <AlarmSignsSection signs={symptom.alarmSigns} />
 
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Causas Posibles</h2>
-          <ul className="mt-2 list-inside list-disc text-muted-foreground">
-            {symptom.causes.map((c, i) => (
-              <li key={i}>{c}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">¿Por qué consultar?</h2>
-          <p className="mt-2 text-muted-foreground">{symptom.whyConsult}</p>
-        </section>
-
-        {symptom.faqs && symptom.faqs.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold">Preguntas Frecuentes</h2>
-            <div className="mt-4 space-y-4">
-              {symptom.faqs.map((faq, i) => (
-                <div key={i}>
-                  <h3 className="font-medium">{faq.question}</h3>
-                  <p className="mt-1 text-muted-foreground">{faq.answer}</p>
-                </div>
-              ))}
+          <section className="mt-10">
+            <h2 className="font-heading text-xl font-semibold text-foreground">Causas Posibles</h2>
+            <div className="mt-4">
+              <IconCardList items={symptom.causes} />
             </div>
           </section>
-        )}
 
-        {relatedConditions.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-xl font-semibold">Relacionados</h2>
-            <ul className="mt-2 space-y-1">
-              {relatedConditions.map((d) => (
-                <li key={d.id}>
-                  <Link href={`/enfermedades/${d.slug}`} className="text-primary underline">
-                    {d.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <section className="relative mt-10 overflow-hidden rounded-2xl border border-primary/20 bg-surface p-6">
+            <span aria-hidden="true" className="font-heading absolute -left-2 -top-4 text-6xl text-primary/15">
+              &rdquo;
+            </span>
+            <h2 className="font-heading text-lg font-semibold text-foreground">¿Por qué consultar?</h2>
+            <p className="relative mt-2 text-muted-foreground">{symptom.whyConsult}</p>
           </section>
-        )}
 
-        <section className="mt-10 rounded-2xl bg-primary/10 p-6 text-center">
-          <p className="font-medium">
-            {doctor.title} {doctor.name} atiende {symptom.name.toLowerCase()} en consulta programada (no
-            urgente).
-          </p>
-        </section>
-      </article>
+          {symptom.faqs && symptom.faqs.length > 0 && (
+            <section className="mt-10">
+              <h2 className="font-heading text-xl font-semibold text-foreground">Preguntas Frecuentes</h2>
+              <div className="mt-4">
+                <FaqAccordion faqs={symptom.faqs} />
+              </div>
+            </section>
+          )}
+
+          <EntityCta
+            message={`${doctor.title} ${doctor.name} atiende ${symptom.name.toLowerCase()} en consulta programada (no urgente).`}
+          />
+        </article>
+
+        <DetailSidebar related={related} />
+      </div>
 
       <FloatingButtons context={symptom.name.toLowerCase()} />
     </>

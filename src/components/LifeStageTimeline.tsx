@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { MedicalCondition } from "@/types/schema";
+import EntityThumb from "./EntityThumb";
 
 interface StageGroup {
   stage: string;
@@ -21,7 +22,10 @@ interface LifeStageTimelineProps {
  * TODA la vida reproductiva, así que esta es una secuencia genuina del
  * contenido, no una numeración arbitraria. Cada etapa se revela una sola
  * vez al entrar en viewport (una sola orquestación por grupo, no un
- * fade-in por tarjeta individual).
+ * fade-in por tarjeta individual). Corregido 2026-12-08: cada enfermedad
+ * dentro de la etapa ahora es una tarjeta con imagen real, no una píldora
+ * de solo texto — las entidades siempre llevan imagen salvo instrucción
+ * explícita en contra.
  */
 export default function LifeStageTimeline({ groups }: LifeStageTimelineProps) {
   return (
@@ -79,14 +83,17 @@ function StageRow({ group, index }: { group: StageGroup; index: number }) {
       </span>
       <h3 className="font-heading text-xl font-semibold text-foreground">{group.stage}</h3>
       <p className="mt-1 max-w-xl text-sm text-muted-foreground">{group.note}</p>
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-5 flex flex-wrap gap-4">
         {group.diseases.map((d) => (
           <Link
             key={d.id}
             href={`/enfermedades/${d.slug}`}
-            className="rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            className="group flex w-56 items-center gap-3 overflow-hidden rounded-2xl border border-border bg-surface p-2.5 transition-colors hover:border-primary/50"
           >
-            {d.name}
+            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-muted">
+              <EntityThumb src={d.image} alt={d.name} sizePx={56} />
+            </span>
+            <span className="min-w-0 text-sm font-medium text-foreground group-hover:text-primary">{d.name}</span>
           </Link>
         ))}
       </div>

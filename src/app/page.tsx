@@ -2,10 +2,10 @@ import Link from "next/link";
 import { doctor, diseases, services, symptoms } from "@/data";
 import { generateHomeSchemas } from "@/lib/schemas";
 import StructuredData from "@/components/StructuredData";
-import CardImageHeader from "@/components/CardImageHeader";
 import CrescentMotif from "@/components/CrescentMotif";
 import LifeStageTimeline from "@/components/LifeStageTimeline";
 import SymptomConstellation from "@/components/SymptomConstellation";
+import ServiceShowcase from "@/components/ServiceShowcase";
 import { Banknote, CreditCard, MessageCircle, Phone } from "lucide-react";
 
 const paymentIcons: Record<string, typeof Banknote> = {
@@ -37,13 +37,28 @@ const stageGroups = [
   },
 ].map((g) => ({ ...g, diseases: g.diseases.map((id) => diseaseById.get(id)!).filter(Boolean) }));
 
-const serviceGroups = [
-  { title: "Detección y Prevención", ids: ["sv-check-up-ginecologico", "sv-toma-papanicolaou", "sv-colposcopia", "sv-biopsia-cervix"] },
-  { title: "Planificación Familiar", ids: ["sv-asesoria-planificacion-familiar", "sv-colocacion-diu", "sv-retiro-diu", "sv-implante-subdermico"] },
-  { title: "Embarazo y Parto", ids: ["sv-control-prenatal", "sv-ultrasonido-obstetrico", "sv-atencion-del-parto", "sv-cesarea", "sv-paquete-atencion-obstetrica"] },
-];
+// Home: solo 6 servicios curados (no el catálogo completo de 14) — uno por
+// categoría de más, cubriendo las 3 áreas reales de su práctica.
 const serviceById = new Map(services.map((s) => [s.id, s]));
-const featuredService = serviceById.get("sv-ultrasonido-ginecologico")!;
+const homeServiceGroups = [
+  { title: "Detección y Prevención", ids: ["sv-ultrasonido-ginecologico", "sv-check-up-ginecologico"] },
+  { title: "Planificación Familiar", ids: ["sv-asesoria-planificacion-familiar", "sv-colocacion-diu"] },
+  { title: "Embarazo y Parto", ids: ["sv-control-prenatal", "sv-atencion-del-parto"] },
+].map((g) => ({ title: g.title, services: g.ids.map((id) => serviceById.get(id)!).filter(Boolean) }));
+const featuredServiceId = "sv-ultrasonido-ginecologico";
+
+// Home muestra solo los 5 síntomas más frecuentes como motivo de consulta
+// (el catálogo completo de 10 vive en /sintomas) — selección por criterio
+// clínico real, no los primeros 5 del arreglo sin razón.
+const symptomById = new Map(symptoms.map((s) => [s.id, s]));
+const homeSymptomIds = [
+  "sy-dolor-abdomen-inferior",
+  "sy-dolor-menstrual-intenso",
+  "sy-secrecion-vaginal-anormal",
+  "sy-incremento-cantidad-menstrual",
+  "sy-nodulacion-mama",
+];
+const homeSymptoms = homeSymptomIds.map((id) => symptomById.get(id)!).filter(Boolean);
 
 export default function Home() {
   const whatsappLink = `https://wa.me/${doctor.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
@@ -150,47 +165,12 @@ export default function Home() {
               Ver todos
             </Link>
           </div>
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1.4fr]">
-            <Link
-              href={`/servicios/${featuredService.slug}`}
-              className="group block overflow-hidden rounded-[2rem] border border-primary/30 bg-ink text-ink-foreground"
-            >
-              <CardImageHeader src={featuredService.image} alt={featuredService.name} aspect="16/10" />
-              <div className="p-7">
-                <p className="text-xs font-semibold text-primary">Certificación propia de la doctora</p>
-                <h3 className="font-heading mt-2 text-xl font-semibold">{featuredService.name}</h3>
-                <p className="mt-2 text-sm text-ink-foreground/75">{featuredService.description}</p>
-              </div>
-            </Link>
-            <div className="space-y-7">
-              {serviceGroups.map((group) => (
-                <div key={group.title}>
-                  <h3 className="font-heading text-sm font-semibold text-foreground/80">{group.title}</h3>
-                  <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                    {group.ids.map((id) => {
-                      const s = serviceById.get(id);
-                      if (!s) return null;
-                      return (
-                        <li key={id}>
-                          <Link
-                            href={`/servicios/${s.slug}`}
-                            className="flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
-                          >
-                            {s.name}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ServiceShowcase groups={homeServiceGroups} defaultId={featuredServiceId} />
         </div>
       </section>
 
       <section aria-labelledby="symptoms-heading" className="bg-ink px-4 py-20 text-ink-foreground">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-5xl text-center">
           <h2 id="symptoms-heading" className="font-heading text-2xl font-semibold sm:text-3xl">
             Síntomas que Evaluamos
           </h2>
@@ -198,7 +178,7 @@ export default function Home() {
             Si notas alguno de estos cambios, una valoración a tiempo hace la diferencia.
           </p>
           <div className="mt-10">
-            <SymptomConstellation symptoms={symptoms} />
+            <SymptomConstellation symptoms={homeSymptoms} />
           </div>
         </div>
       </section>
@@ -218,7 +198,7 @@ export default function Home() {
               <p className="font-heading mt-2 text-4xl font-semibold text-primary">$800 MXN</p>
             </div>
           </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             {doctor.paymentMethods.map((method) => {
               const Icon = paymentIcons[method] ?? Banknote;
               return (
@@ -228,22 +208,42 @@ export default function Home() {
                 </span>
               );
             })}
+            <span className="text-sm text-muted-foreground">
+              ¿Cuentas con seguro médico? Pregunta directamente si tu póliza aplica.
+            </span>
           </div>
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            Paquetes con precio propio:{" "}
-            <Link href="/servicios/check-up-ginecologico" className="font-semibold text-primary hover:underline">
-              Check Up Ginecológico $2,300 MXN
-            </Link>
-            ,{" "}
-            <Link href="/servicios/toma-de-papanicolaou" className="font-semibold text-primary hover:underline">
-              Toma de Papanicolaou $1,700 MXN
-            </Link>{" "}
-            y{" "}
-            <Link href="/servicios/paquete-de-honorarios-de-atencion-obstetrica" className="font-semibold text-primary hover:underline">
-              Paquete de Atención Obstétrica $18,000 MXN
-            </Link>
-            .
-          </p>
+
+          {/* Paquetes reales con precio propio — destacados en bloque
+              propio (antes era una sola línea de texto al final, feedback
+              directo del usuario: debían resaltar dentro de la sección). */}
+          <div className="mt-10 rounded-[2rem] border border-primary/25 bg-primary/5 p-6 sm:p-8">
+            <p className="text-center text-xs font-semibold uppercase tracking-wide text-primary">
+              Paquetes y Estudios con Precio Propio
+            </p>
+            <div className="mt-5 grid gap-4 sm:grid-cols-3">
+              <Link
+                href="/servicios/check-up-ginecologico"
+                className="rounded-2xl border border-border bg-background p-5 text-center transition-colors hover:border-primary"
+              >
+                <p className="text-sm font-semibold text-foreground">Check Up Ginecológico</p>
+                <p className="font-heading mt-2 text-2xl font-semibold text-primary">$2,300 MXN</p>
+              </Link>
+              <Link
+                href="/servicios/toma-de-papanicolaou"
+                className="rounded-2xl border border-border bg-background p-5 text-center transition-colors hover:border-primary"
+              >
+                <p className="text-sm font-semibold text-foreground">Toma de Papanicolaou</p>
+                <p className="font-heading mt-2 text-2xl font-semibold text-primary">$1,700 MXN</p>
+              </Link>
+              <Link
+                href="/servicios/paquete-de-honorarios-de-atencion-obstetrica"
+                className="rounded-2xl border border-border bg-background p-5 text-center transition-colors hover:border-primary"
+              >
+                <p className="text-sm font-semibold text-foreground">Paquete de Atención Obstétrica</p>
+                <p className="font-heading mt-2 text-2xl font-semibold text-primary">$18,000 MXN</p>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

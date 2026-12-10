@@ -50,6 +50,10 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  /* Bug real corregido: --font-sans/Manrope estaba registrado como token de
+     Tailwind pero nunca aplicado — todo el texto de párrafo caía en la
+     fuente genérica del sistema. */
+  font-family: var(--font-sans);
 }
 
 h1, h2, h3, h4 {
@@ -67,6 +71,16 @@ h1, h2, h3, h4 {
 @keyframes sparkle-pulse {
   0%, 100% { opacity: 0.35; transform: scale(0.85); }
   50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Entrada del panel de vista previa en ServiceShowcase al cambiar de
+   servicio seleccionado (remonta por `key`) — fade + leve ascenso. */
+@keyframes dossier-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-dossier-in {
+  animation: dossier-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

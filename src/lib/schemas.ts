@@ -40,7 +40,7 @@ export function baseGraph() {
       medicalSpecialty: doctor.specialty,
       knowsAbout: [...diseases.map((d) => d.name), ...services.map((s) => s.name)],
       telephone: doctor.phone,
-      email: doctor.email,
+      ...(doctor.email ? { email: doctor.email } : {}),
       address: {
         "@type": "PostalAddress",
         streetAddress: doctor.address,

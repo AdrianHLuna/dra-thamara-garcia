@@ -24,7 +24,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: ["sy-disminucion-cantidad-menstrual"],
     relatedServices: [],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/climaterio-menopausia.jpg",
+    image: "/images/diseases/climaterio-menopausia.jpeg",
     seo: { title: "Climaterio y Menopausia", description: "Atención del climaterio y la menopausia con la Dra. Thamara García en Tampico, Tamaulipas.", keywords: ["climaterio", "menopausia", "ginecóloga Tampico", "bochornos"] },
   },
   {
@@ -47,7 +47,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: ["sy-secrecion-vaginal-anormal", "sy-ulceras-vulvares"],
     relatedServices: [],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/cervicovaginitis.jpg",
+    image: "/images/diseases/cervicovaginitis.jpeg",
     seo: { title: "Cervicovaginitis", description: "Diagnóstico y tratamiento de cervicovaginitis con la Dra. Thamara García en Tampico.", keywords: ["cervicovaginitis", "infección vaginal", "flujo vaginal", "ginecóloga Tampico"] },
   },
   {
@@ -70,7 +70,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: ["sy-incremento-cantidad-menstrual", "sy-dolor-menstrual-intenso"],
     relatedServices: ["sv-ultrasonido-ginecologico"],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/miomatosis-uterina.jpg",
+    image: "/images/diseases/miomatosis-uterina.jpeg",
     seo: { title: "Miomatosis Uterina", description: "Diagnóstico y tratamiento de miomas uterinos con la Dra. Thamara García en Tampico.", keywords: ["miomatosis uterina", "miomas", "fibromas uterinos", "ginecóloga Tampico"] },
   },
   {
@@ -93,7 +93,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: ["sy-dolor-abdomen-inferior"],
     relatedServices: ["sv-ultrasonido-ginecologico"],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/quiste-de-ovario.jpg",
+    image: "/images/diseases/quiste-de-ovario.jpeg",
     seo: { title: "Quiste de Ovario", description: "Diagnóstico y tratamiento de quistes de ovario con la Dra. Thamara García en Tampico.", keywords: ["quiste de ovario", "dolor pélvico", "ginecóloga Tampico"] },
   },
   {
@@ -116,7 +116,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: ["sy-incremento-cantidad-menstrual", "sy-disminucion-cantidad-menstrual"],
     relatedServices: [],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/trastorno-menstrual.jpg",
+    image: "/images/diseases/trastorno-menstrual.jpeg",
     seo: { title: "Trastorno Menstrual", description: "Diagnóstico de trastornos menstruales con la Dra. Thamara García en Tampico.", keywords: ["trastorno menstrual", "ciclo irregular", "ginecóloga Tampico"] },
   },
   {
@@ -138,7 +138,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: ["sy-dolor-abdomen-inferior", "sy-dolor-menstrual-intenso"],
     relatedServices: [],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/endometriosis.jpg",
+    image: "/images/diseases/endometriosis.jpeg",
     seo: { title: "Endometriosis", description: "Diagnóstico y manejo de endometriosis con la Dra. Thamara García en Tampico.", keywords: ["endometriosis", "dolor menstrual intenso", "ginecóloga Tampico"] },
   },
   {
@@ -161,7 +161,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: [],
     relatedServices: [],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/sindrome-de-ovario-poliquistico.jpg",
+    image: "/images/diseases/sindrome-de-ovario-poliquistico.jpeg",
     seo: { title: "Síndrome de Ovario Poliquístico", description: "Diagnóstico y manejo del SOP con la Dra. Thamara García en Tampico.", keywords: ["ovario poliquístico", "SOP", "ginecóloga Tampico"] },
   },
   {
@@ -185,7 +185,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: ["sy-verrugas-vulvares"],
     relatedServices: ["sv-toma-papanicolaou", "sv-colposcopia", "sv-biopsia-cervix"],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/vph-y-verrugas-genitales.jpg",
+    image: "/images/diseases/vph-y-verrugas-genitales.jpeg",
     seo: { title: "VPH y Verrugas Genitales", description: "Detección y manejo de VPH y verrugas genitales con la Dra. Thamara García en Tampico.", keywords: ["VPH", "verrugas genitales", "papanicolaou", "ginecóloga Tampico"] },
   },
   {
@@ -207,7 +207,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: [],
     relatedServices: [],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/incontinencia-urinaria.jpg",
+    image: "/images/diseases/incontinencia-urinaria.jpeg",
     seo: { title: "Incontinencia Urinaria", description: "Diagnóstico y manejo de incontinencia urinaria con la Dra. Thamara García en Tampico.", keywords: ["incontinencia urinaria", "piso pélvico", "ginecóloga Tampico"] },
   },
   {
@@ -229,7 +229,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: [],
     relatedServices: ["sv-control-prenatal", "sv-cesarea", "sv-ultrasonido-obstetrico"],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/embarazo-de-alto-riesgo.jpg",
+    image: "/images/diseases/embarazo-de-alto-riesgo.jpeg",
     seo: { title: "Embarazo de Alto Riesgo", description: "Seguimiento de embarazo de alto riesgo con la Dra. Thamara García en Tampico.", keywords: ["embarazo de alto riesgo", "control prenatal", "ginecóloga Tampico"] },
   },
   {
@@ -251,7 +251,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: [],
     relatedServices: ["sv-control-prenatal"],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/diabetes-gestacional.jpg",
+    image: "/images/diseases/diabetes-gestacional.jpeg",
     seo: { title: "Diabetes Gestacional", description: "Diagnóstico y control de diabetes gestacional con la Dra. Thamara García en Tampico.", keywords: ["diabetes gestacional", "embarazo", "ginecóloga Tampico"] },
   },
   {
@@ -273,7 +273,7 @@ export const diseases: MedicalCondition[] = [
     relatedSymptoms: [],
     relatedServices: ["sv-control-prenatal"],
     lastReviewed: "2026-12-01",
-    image: "/images/diseases/amenaza-de-parto-pretermino.jpg",
+    image: "/images/diseases/amenaza-de-parto-pretermino.jpeg",
     seo: { title: "Amenaza de Parto Pretérmino", description: "Valoración de amenaza de parto pretérmino con la Dra. Thamara García en Tampico.", keywords: ["parto pretérmino", "contracciones", "embarazo", "ginecóloga Tampico"] },
   },
 ];

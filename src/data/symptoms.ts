@@ -17,7 +17,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Siempre se debe a un mioma?", answer: "No. También puede deberse a pólipos, alteraciones hormonales o, con menor frecuencia, trastornos de la coagulación; el ultrasonido ayuda a identificar la causa." },
     ],
     relatedConditions: ["d-miomatosis-uterina", "d-trastorno-menstrual"],
-    image: "/images/symptoms/incremento-cantidad-menstrual.jpg",
+    image: "/images/symptoms/incremento-cantidad-menstrual.jpeg",
     seo: { title: "Incremento en la Cantidad Menstrual", description: "Evaluación de sangrado menstrual abundante con la Dra. Thamara García en Tampico.", keywords: ["sangrado abundante", "hipermenorrea", "ginecóloga Tampico"] },
   },
   {
@@ -36,7 +36,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Los anticonceptivos hormonales pueden disminuir el sangrado?", answer: "Sí, varios métodos hormonales reducen de forma intencional la cantidad de sangrado menstrual como parte de su efecto esperado." },
     ],
     relatedConditions: ["d-trastorno-menstrual", "d-climaterio"],
-    image: "/images/symptoms/disminucion-cantidad-menstrual.jpg",
+    image: "/images/symptoms/disminucion-cantidad-menstrual.jpeg",
     seo: { title: "Disminución en la Cantidad Menstrual", description: "Evaluación de sangrado menstrual escaso con la Dra. Thamara García en Tampico.", keywords: ["hipomenorrea", "regla escasa", "ginecóloga Tampico"] },
   },
   {
@@ -55,7 +55,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Puedo tratarlo sin consultar?", answer: "No se recomienda, ya que el tratamiento correcto depende de identificar si el origen es bacteriano, por hongos o parasitario." },
     ],
     relatedConditions: ["d-cervicovaginitis"],
-    image: "/images/symptoms/secrecion-vaginal-anormal.jpg",
+    image: "/images/symptoms/secrecion-vaginal-anormal.jpeg",
     seo: { title: "Secreción Vaginal Anormal", description: "Evaluación de flujo vaginal anormal con la Dra. Thamara García en Tampico.", keywords: ["flujo vaginal", "secreción anormal", "ginecóloga Tampico"] },
   },
   {
@@ -74,7 +74,7 @@ export const symptoms: Symptom[] = [
       { question: "¿El dolor de ovulación es normal?", answer: "Sí, algunas mujeres sienten un dolor leve a mitad del ciclo (dolor ovulatorio) que suele ser autolimitado." },
     ],
     relatedConditions: ["d-quiste-ovario", "d-endometriosis"],
-    image: "/images/symptoms/dolor-abdomen-inferior.jpg",
+    image: "/images/symptoms/dolor-abdomen-inferior.jpeg",
     seo: { title: "Dolor en Abdomen Inferior", description: "Evaluación de dolor pélvico con la Dra. Thamara García en Tampico.", keywords: ["dolor pélvico", "dolor abdomen inferior", "ginecóloga Tampico"] },
   },
   {
@@ -93,7 +93,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Desaparecen solas?", answer: "Algunas pueden resolverse espontáneamente, pero lo recomendable es la valoración médica para definir el tratamiento más adecuado según el caso." },
     ],
     relatedConditions: ["d-vph-verrugas"],
-    image: "/images/symptoms/verrugas-vulvares.jpg",
+    image: "/images/symptoms/verrugas-vulvares.jpeg",
     seo: { title: "Verrugas Vulvares", description: "Evaluación y tratamiento de verrugas vulvares con la Dra. Thamara García en Tampico.", keywords: ["verrugas vulvares", "VPH", "ginecóloga Tampico"] },
   },
   {
@@ -111,7 +111,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Debo evitar las relaciones sexuales si tengo una úlcera?", answer: "Sí, se recomienda evitarlas hasta tener un diagnóstico y, si aplica, completar el tratamiento indicado." },
     ],
     relatedConditions: ["d-cervicovaginitis"],
-    image: "/images/symptoms/ulceras-vulvares.jpg",
+    image: "/images/symptoms/ulceras-vulvares.jpeg",
     seo: { title: "Úlceras Vulvares", description: "Evaluación de úlceras vulvares con la Dra. Thamara García en Tampico.", keywords: ["úlceras vulvares", "lesiones vulvares", "ginecóloga Tampico"] },
   },
   {
@@ -130,7 +130,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Puede resolverse sin tratamiento?", answer: "Algunos casos leves mejoran con medidas locales, pero la valoración médica permite confirmar que no se requiere un manejo adicional." },
     ],
     relatedConditions: [],
-    image: "/images/symptoms/nodulacion-dolorosa-vaginal.jpg",
+    image: "/images/symptoms/nodulacion-dolorosa-vaginal.jpeg",
     seo: { title: "Nodulación Dolorosa Vaginal", description: "Evaluación de bultos dolorosos vaginales con la Dra. Thamara García en Tampico.", keywords: ["bulto vaginal", "nodulación vaginal", "ginecóloga Tampico"] },
   },
   {
@@ -149,7 +149,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Qué estudios se piden habitualmente?", answer: "Suele solicitarse una valoración hormonal (como prolactina) y, según el caso, estudios de imagen de la mama." },
     ],
     relatedConditions: [],
-    image: "/images/symptoms/salida-de-liquido-por-las-mamas.jpg",
+    image: "/images/symptoms/salida-de-liquido-por-las-mamas.jpeg",
     seo: { title: "Salida de Líquido por las Mamas", description: "Evaluación de galactorrea con la Dra. Thamara García en Tampico.", keywords: ["galactorrea", "secreción del pezón", "ginecóloga Tampico"] },
   },
   {
@@ -168,7 +168,7 @@ export const symptoms: Symptom[] = [
       { question: "¿Qué estudio se solicita primero?", answer: "Depende de la edad y las características del bulto; puede iniciarse con ultrasonido mamario y, según el hallazgo, estudios adicionales." },
     ],
     relatedConditions: [],
-    image: "/images/symptoms/nodulacion-de-mama.jpg",
+    image: "/images/symptoms/nodulacion-de-mama.jpeg",
     seo: { title: "Nodulación de Mama", description: "Evaluación de bultos mamarios con la Dra. Thamara García en Tampico.", keywords: ["bulto en el seno", "nodulación mamaria", "ginecóloga Tampico"] },
   },
   {
@@ -187,7 +187,7 @@ export const symptoms: Symptom[] = [
       { question: "¿El dolor menstrual intenso siempre es endometriosis?", answer: "No siempre, pero es una de las causas más importantes a descartar cuando el dolor es intenso y progresivo." },
     ],
     relatedConditions: ["d-endometriosis", "d-miomatosis-uterina"],
-    image: "/images/symptoms/dolor-menstrual-intenso.jpg",
+    image: "/images/symptoms/dolor-menstrual-intenso.jpeg",
     seo: { title: "Dolor Menstrual Intenso", description: "Evaluación de dismenorrea con la Dra. Thamara García en Tampico.", keywords: ["dismenorrea", "dolor menstrual", "ginecóloga Tampico"] },
   },
 ];
