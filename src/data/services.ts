@@ -11,7 +11,7 @@ export const services: MedicalService[] = [
     type: "consultorio",
     isPainful: false,
     benefits: ["Detección oportuna de alteraciones ginecológicas", "Consulta integral en una sola visita", "Permite dar seguimiento preventivo anual"],
-    postOpRecommendations: ["Acudir a recoger resultados de estudios en la fecha indicada", "Programar el siguiente check up según la recomendación médica"],
+    postOpRecommendations: ["Recibirá sus resultados mediante mensaje de WhatsApp", "Programar el siguiente check up según la recomendación médica"],
     priceRange: "$2,300 MXN",
     faqs: [
       { question: "¿Con qué frecuencia debo hacerme un check up ginecológico?", answer: "En general se recomienda de forma anual, aunque la frecuencia exacta se define según tu edad y antecedentes." },
